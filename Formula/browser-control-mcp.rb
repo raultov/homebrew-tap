@@ -1,25 +1,25 @@
 class BrowserControlMcp < Formula
   desc "MCP server to control and debug Chrome and Firefox, with JavaScript breakpoints"
   homepage "https://github.com/raultov/browser-control-mcp"
-  version "1.0.0-rc.6"
+  version "1.0.0-rc.7"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/raultov/browser-control-mcp/releases/download/v1.0.0-rc.6/browser-control-mcp-aarch64-apple-darwin.tar.xz"
-      sha256 "52d86dbaddf95521235f733a60a35735cad01f950d00d2b2816947840f94ddf1"
+      url "https://github.com/raultov/browser-control-mcp/releases/download/v1.0.0-rc.7/browser-control-mcp-aarch64-apple-darwin.tar.xz"
+      sha256 "a5d0ae780ba2f7cefb1007eb053864595bd68bffa7277f34a7c7a96728e20ee9"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/raultov/browser-control-mcp/releases/download/v1.0.0-rc.6/browser-control-mcp-x86_64-apple-darwin.tar.xz"
-      sha256 "0e0df4664c6e78c6685af0467624428603e3152c712a881619fa85f8f35c9393"
+      url "https://github.com/raultov/browser-control-mcp/releases/download/v1.0.0-rc.7/browser-control-mcp-x86_64-apple-darwin.tar.xz"
+      sha256 "53b0350501975938fac58f9bbe38f012495f2a7c9e5a9d7ed3fe01a085f93b5e"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/raultov/browser-control-mcp/releases/download/v1.0.0-rc.6/browser-control-mcp-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "4d9acd56d398940680e264363efedee1e8ffca398fbe965dcd2c86fea1fa7aa5"
+      url "https://github.com/raultov/browser-control-mcp/releases/download/v1.0.0-rc.7/browser-control-mcp-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "f63b219b9dd55f3fad50d1ddd12670397722c56422a63dd66d6d869369012ee6"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/raultov/browser-control-mcp/releases/download/v1.0.0-rc.6/browser-control-mcp-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "1b2cb961d153427aa3f1a1e1673d6049121dc5af448208c15af0ae04f7af6942"
+      url "https://github.com/raultov/browser-control-mcp/releases/download/v1.0.0-rc.7/browser-control-mcp-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "a118bd8f8807a0a0796cb9b946b3cd64367521da6f65bb430552ac2f92167c2d"
     end
   end
   license "MIT"
