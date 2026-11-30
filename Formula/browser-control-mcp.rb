@@ -1,25 +1,25 @@
 class BrowserControlMcp < Formula
   desc "MCP server to control and debug Chrome and Firefox, with JavaScript breakpoints"
   homepage "https://github.com/raultov/browser-control-mcp"
-  version "1.0.0-rc.7"
+  version "1.0.0"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/raultov/browser-control-mcp/releases/download/v1.0.0-rc.7/browser-control-mcp-aarch64-apple-darwin.tar.xz"
-      sha256 "a5d0ae780ba2f7cefb1007eb053864595bd68bffa7277f34a7c7a96728e20ee9"
+      url "https://github.com/raultov/browser-control-mcp/releases/download/v1.0.0/browser-control-mcp-aarch64-apple-darwin.tar.xz"
+      sha256 "6812b63ac17b650f92acaec0fdd997ddb1a9fe298fd4977a3dd36b2df88d3f96"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/raultov/browser-control-mcp/releases/download/v1.0.0-rc.7/browser-control-mcp-x86_64-apple-darwin.tar.xz"
-      sha256 "53b0350501975938fac58f9bbe38f012495f2a7c9e5a9d7ed3fe01a085f93b5e"
+      url "https://github.com/raultov/browser-control-mcp/releases/download/v1.0.0/browser-control-mcp-x86_64-apple-darwin.tar.xz"
+      sha256 "70da338d447763d8500428d7d732cb268f6d771144e5aa8f7d60ef27b51c6ec3"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/raultov/browser-control-mcp/releases/download/v1.0.0-rc.7/browser-control-mcp-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "f63b219b9dd55f3fad50d1ddd12670397722c56422a63dd66d6d869369012ee6"
+      url "https://github.com/raultov/browser-control-mcp/releases/download/v1.0.0/browser-control-mcp-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "d46869c213f32a532e621c5c300ce67a70ca2bb429f754b345e83e8ba8bd6c86"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/raultov/browser-control-mcp/releases/download/v1.0.0-rc.7/browser-control-mcp-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "a118bd8f8807a0a0796cb9b946b3cd64367521da6f65bb430552ac2f92167c2d"
+      url "https://github.com/raultov/browser-control-mcp/releases/download/v1.0.0/browser-control-mcp-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "8217b80e739cc92451082cb5322a0563df089cb7e2a22d9bc7bc0c0e8b920050"
     end
   end
   license "MIT"
