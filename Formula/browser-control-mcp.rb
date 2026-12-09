@@ -1,25 +1,25 @@
 class BrowserControlMcp < Formula
   desc "MCP server to control and debug Chrome and Firefox, with JavaScript breakpoints"
   homepage "https://github.com/raultov/browser-control-mcp"
-  version "1.4.0"
+  version "1.5.0"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/raultov/browser-control-mcp/releases/download/v1.4.0/browser-control-mcp-aarch64-apple-darwin.tar.xz"
-      sha256 "1bff6bd1ee833863cbeba3243f10da6438001d8a82e6744101c54b4df802c534"
+      url "https://github.com/raultov/browser-control-mcp/releases/download/v1.5.0/browser-control-mcp-aarch64-apple-darwin.tar.xz"
+      sha256 "585a2f667dd810eeb5abe7e80ba7c0d3089a22786b9aca8a71eef631b98cf9bf"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/raultov/browser-control-mcp/releases/download/v1.4.0/browser-control-mcp-x86_64-apple-darwin.tar.xz"
-      sha256 "6696b37297fe69b911e28c02a525cbf5f6c5939c2d432d85a40a27ccee9af8c9"
+      url "https://github.com/raultov/browser-control-mcp/releases/download/v1.5.0/browser-control-mcp-x86_64-apple-darwin.tar.xz"
+      sha256 "52e509a2f322d4a9dd4b387787868db47bd0db4db69b3d268fa33a81eba9cb9b"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/raultov/browser-control-mcp/releases/download/v1.4.0/browser-control-mcp-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "a67a9c545bdafbf25cec754b418ca262470f39a2c5bbf8fb906779b44489580a"
+      url "https://github.com/raultov/browser-control-mcp/releases/download/v1.5.0/browser-control-mcp-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "9b19d5b689488a7f5c85de684b635930312dfa79897ecd4b16656f57d00bd243"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/raultov/browser-control-mcp/releases/download/v1.4.0/browser-control-mcp-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "396eacc463f1e1c1eecb6c3d468f0187084893cd215a2fa6a97e5c487ab49d34"
+      url "https://github.com/raultov/browser-control-mcp/releases/download/v1.5.0/browser-control-mcp-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "b926900d9e06583610e9810bf99b8c0f4a9660e5b7093e198fafa905143a815c"
     end
   end
   license "MIT"
