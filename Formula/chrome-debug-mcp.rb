@@ -2,6 +2,12 @@ class ChromeDebugMcp < Formula
   desc "Rust MCP Server for full Chrome CDP control and interactive JS debugging"
   homepage "https://github.com/raultov/chrome-debug-mcp"
   version "1.5.6"
+
+  bottle do
+    root_url "https://github.com/raultov/homebrew-tap/releases/download/chrome-debug-mcp-1.5.6"
+    sha256 cellar: :any_skip_relocation, arm64_linux:  "e0321baa4a5fbec0b2e6b7da87b5a1177efddfec3a4f122cfa492b4767b7beb4"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "01209a781dc4678b9b536d79295c83f4d118d507ce2ff856afd0e9f64eac5703"
+  end
   if OS.mac?
     if Hardware::CPU.arm?
       url "https://github.com/raultov/chrome-debug-mcp/releases/download/v1.5.6/chrome-debug-mcp-aarch64-apple-darwin.tar.xz"
