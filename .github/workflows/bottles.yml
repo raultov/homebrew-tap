@@ -176,6 +176,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # The releases are tagged on main as checked out: the bottle
+          # commits made below are not on GitHub until the push at the end.
+          base=$(git rev-parse HEAD)
 
           for formula in $(jq -r '.[]' <<<"$FORMULAE"); do
             jsons=(bottles/"$formula"--*.bottle.json)
@@ -198,7 +201,7 @@ jobs:
             # name-version from a root_url that is not GitHub Packages.
             release="$formula-$version"
             if ! gh release view "$release" >/dev/null 2>&1; then
-              gh release create "$release" --target "$(git rev-parse HEAD)" --latest=false \
+              gh release create "$release" --target "$base" --latest=false \
                 --title "$formula $version" \
                 --notes "Homebrew bottles of $formula $version for Linux."
             fi
