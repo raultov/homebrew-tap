@@ -1,0 +1,231 @@
+# Linux bottles for the formulae of this tap.
+#
+# The release pipelines (dist) push formulae here that install a prebuilt
+# binary, without a bottle block. Homebrew on Linux refuses to install a
+# formula that has no bottle for the platform when no C compiler is installed
+# ("Error: No developer tools installed."), even when its install step only
+# copies a binary. This workflow bottles each formula pushed here for x86_64
+# and ARM64 Linux, uploads the bottles to a release of this repository named
+# <formula>-<version>, and adds the bottle block to the formula, so
+# `brew install` pours the bottle and needs no developer tools.
+#
+# macOS is left out: Homebrew installs the Command Line Tools along with
+# itself there, so the formula installs from its url as before.
+#
+# Pull requests build the bottles without publishing them. A formula that
+# already has a bottle block is skipped; to bottle it again, remove the block.
+name: Bottles
+
+on:
+  push:
+    branches: [main]
+    paths: ["Formula/*.rb"]
+  pull_request:
+    paths: ["Formula/*.rb", ".github/workflows/bottles.yml"]
+  workflow_dispatch:
+    inputs:
+      formulae:
+        description: "Formulae to bottle, separated by spaces (empty: every formula without a bottle block)"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bottles-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  HOMEBREW_NO_ANALYTICS: 1
+  HOMEBREW_NO_AUTO_UPDATE: 1
+  HOMEBREW_NO_ENV_HINTS: 1
+  HOMEBREW_NO_INSTALL_CLEANUP: 1
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      formulae: ${{ steps.plan.outputs.formulae }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          INPUT: ${{ inputs.formulae }}
+          BEFORE: ${{ github.event.before }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          case "$EVENT" in
+            push) files=$(git diff --name-only "$BEFORE" HEAD -- 'Formula/*.rb' 2>/dev/null \
+                    || git diff --name-only HEAD~1 HEAD -- 'Formula/*.rb') ;;
+            pull_request) files=$(git diff --name-only "$BASE" HEAD -- 'Formula/*.rb') ;;
+            *) files=$(for name in $INPUT; do echo "Formula/$name.rb"; done) ;;
+          esac
+          if [ -z "$files" ] && [ "$EVENT" != push ]; then
+            files=$(ls Formula/*.rb)
+          fi
+
+          selected=()
+          for file in $files; do
+            name=$(basename "$file" .rb)
+            if ! [[ "$name" =~ ^[a-z0-9][a-z0-9@._+-]*$ ]] || [ ! -f "Formula/$name.rb" ]; then
+              echo "::error::No formula named '$name'"
+              exit 1
+            fi
+            # A pull request only builds, so it builds them all.
+            if [ "$EVENT" != pull_request ] && grep -q '^  bottle do$' "Formula/$name.rb"; then
+              echo "::notice::$name already has a bottle block: skipped"
+              continue
+            fi
+            selected+=("$name")
+          done
+
+          json=$(printf '%s\n' "${selected[@]}" | jq -R 'select(length > 0)' | jq -cs .)
+          echo "formulae=$json" >> "$GITHUB_OUTPUT"
+          echo "Formulae to bottle: $json"
+
+  bottle:
+    needs: plan
+    if: needs.plan.outputs.formulae != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        formula: ${{ fromJson(needs.plan.outputs.formulae) }}
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Homebrew
+        run: |
+          command -v jq >/dev/null || { sudo apt-get update && sudo apt-get install -y jq; }
+          if [ ! -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
+            NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+          fi
+          echo /home/linuxbrew/.linuxbrew/bin >> "$GITHUB_PATH"
+          /home/linuxbrew/.linuxbrew/bin/brew update
+      - name: Tap this checkout
+        run: |
+          taps="$(brew --repository)/Library/Taps/raultov"
+          mkdir -p "$taps"
+          rm -rf "$taps/homebrew-tap"
+          ln -s "$GITHUB_WORKSPACE" "$taps/homebrew-tap"
+          brew trust --tap raultov/tap
+      - name: Build the bottle
+        env:
+          FORMULA: ${{ matrix.formula }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          version=$(brew info --json=v2 "raultov/tap/$FORMULA" | jq -r '.formulae[0].versions.stable')
+          brew install --build-bottle "raultov/tap/$FORMULA"
+          mkdir bottles
+          cd bottles
+          # --no-rebuild: the formula on main has the same version and no
+          # bottle, which brew would otherwise count as a rebuild (.bottle.1).
+          brew bottle --no-rebuild --json \
+            --root-url "https://github.com/$REPOSITORY/releases/download/$FORMULA-$version" \
+            "raultov/tap/$FORMULA"
+          ls -l
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bottle-${{ matrix.formula }}-${{ matrix.os }}
+          path: bottles/*
+          if-no-files-found: error
+
+  publish:
+    needs: [plan, bottle]
+    if: github.event_name != 'pull_request' && needs.plan.outputs.formulae != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Set up Homebrew
+        run: |
+          if [ ! -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
+            NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+          fi
+          echo /home/linuxbrew/.linuxbrew/bin >> "$GITHUB_PATH"
+          /home/linuxbrew/.linuxbrew/bin/brew update
+      - name: Tap this checkout
+        run: |
+          taps="$(brew --repository)/Library/Taps/raultov"
+          mkdir -p "$taps"
+          rm -rf "$taps/homebrew-tap"
+          ln -s "$GITHUB_WORKSPACE" "$taps/homebrew-tap"
+          brew trust --tap raultov/tap
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: bottle-*
+          path: bottles
+          merge-multiple: true
+      - name: Upload the bottles and add the bottle blocks
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORMULAE: ${{ needs.plan.outputs.formulae }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          for formula in $(jq -r '.[]' <<<"$FORMULAE"); do
+            jsons=(bottles/"$formula"--*.bottle.json)
+            if [ ! -e "${jsons[0]}" ]; then
+              echo "::error::No bottle was built for $formula"
+              exit 1
+            fi
+            version=$(jq -r '.[].formula.pkg_version' "${jsons[0]}")
+            current=$(brew info --json=v2 "raultov/tap/$formula" | jq -r '.formulae[0].versions.stable')
+            if [ "$version" != "$current" ]; then
+              echo "::warning::$formula is $current on main, not $version: skipped"
+              continue
+            fi
+            if grep -q '^  bottle do$' "Formula/$formula.rb"; then
+              echo "::notice::$formula already has a bottle block: skipped"
+              continue
+            fi
+
+            # brew names the file name--version locally and downloads
+            # name-version from a root_url that is not GitHub Packages.
+            release="$formula-$version"
+            if ! gh release view "$release" >/dev/null 2>&1; then
+              gh release create "$release" --target "$(git rev-parse HEAD)" --latest=false \
+                --title "$formula $version" \
+                --notes "Homebrew bottles of $formula $version for Linux."
+            fi
+            for json in "${jsons[@]}"; do
+              jq -r '.[].bottle.tags[] | "\(.local_filename) \(.filename)"' "$json" |
+                while read -r local_file file; do
+                  mv "bottles/$local_file" "bottles/$file"
+                  gh release upload "$release" "bottles/$file" --clobber
+                done
+            done
+
+            brew bottle --merge --write --no-commit "${jsons[@]}"
+            # Each bottle downloads from the release and matches its sha256.
+            for tag in $(jq -r '.[].bottle.tags | keys[]' "${jsons[@]}"); do
+              out=$(brew fetch --force --bottle-tag="$tag" "raultov/tap/$formula" 2>&1) || { echo "$out"; exit 1; }
+              echo "$out"
+              if grep -q "has no bottle for tag" <<<"$out"; then
+                echo "::error::$formula has no $tag bottle after the merge"
+                exit 1
+              fi
+            done
+
+            git add "Formula/$formula.rb"
+            git commit -m "$formula $version: Linux bottles"
+          done
+
+          if [ "$(git rev-list --count origin/main..HEAD)" -gt 0 ]; then
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
