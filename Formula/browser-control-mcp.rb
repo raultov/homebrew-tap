@@ -1,31 +1,25 @@
 class BrowserControlMcp < Formula
   desc "MCP server to control and debug Chrome and Firefox, with JavaScript breakpoints"
   homepage "https://github.com/raultov/browser-control-mcp"
-  version "1.12.0"
-
-  bottle do
-    root_url "https://github.com/raultov/homebrew-tap/releases/download/browser-control-mcp-1.12.0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:  "60e157c2361ba16a92abd75d6142d78bd857e1e221f59499729b77aa27be6f57"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "67ffd8cf8c1dd8f6c6dbf5fbe2c0f21752808275ff40736e461cf8bee41cafd1"
-  end
+  version "1.12.1"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/raultov/browser-control-mcp/releases/download/v1.12.0/browser-control-mcp-aarch64-apple-darwin.tar.xz"
-      sha256 "34fd04fab0663be7e61c05189c0fc8c2dce49191cf7b9812c03a95ba95accc5f"
+      url "https://github.com/raultov/browser-control-mcp/releases/download/v1.12.1/browser-control-mcp-aarch64-apple-darwin.tar.xz"
+      sha256 "41d12786fad924197b53591f73462fb1079600bab9caf42d03756e4b28521efb"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/raultov/browser-control-mcp/releases/download/v1.12.0/browser-control-mcp-x86_64-apple-darwin.tar.xz"
-      sha256 "b202a5eeabbc0ccf85bef48b904a29562a18cbddbc1a25cdcddc4372d524d16b"
+      url "https://github.com/raultov/browser-control-mcp/releases/download/v1.12.1/browser-control-mcp-x86_64-apple-darwin.tar.xz"
+      sha256 "c3b354e80c1d287ebe18b74ec253b3f6a4439e616f9e97f0877c434473b6d8bf"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/raultov/browser-control-mcp/releases/download/v1.12.0/browser-control-mcp-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "d4277d8a696b6c1d1fe39876227946a16598dc3386e2e20a54f5a001dea7808d"
+      url "https://github.com/raultov/browser-control-mcp/releases/download/v1.12.1/browser-control-mcp-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "600e83850f7e109464ad60e3509a63026c9d446dde7aa675a08f3774b5ccd1c4"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/raultov/browser-control-mcp/releases/download/v1.12.0/browser-control-mcp-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "9ec8916a626b8abeb8fb9bfd55230f1f2c418552047a2edd59d107e4b652d049"
+      url "https://github.com/raultov/browser-control-mcp/releases/download/v1.12.1/browser-control-mcp-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "720817e85d8719f510e58352c261c5eb11b987870729dab9a1525355208379b9"
     end
   end
   license "MIT"
