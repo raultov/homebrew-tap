@@ -2,6 +2,12 @@ class MediaTranscriberMcp < Formula
   desc "MCP server for transcribing local video and audio files using Whisper"
   homepage "https://github.com/raultov/media-transcriber-mcp"
   version "0.12.2"
+
+  bottle do
+    root_url "https://github.com/raultov/homebrew-tap/releases/download/media-transcriber-mcp-0.12.2"
+    sha256 cellar: :any_skip_relocation, arm64_linux:  "0f482b4e648d6da3570783a20445e577c0f0461a648a8c424a089b3ed1e7e231"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "3e8e5742a4c5c8953c06c5da7f971107c3b035d711d5d13c5eaa77b25486a002"
+  end
   if OS.mac?
     if Hardware::CPU.arm?
       url "https://github.com/raultov/media-transcriber-mcp/releases/download/v0.12.2/media-transcriber-mcp-aarch64-apple-darwin.tar.xz"
