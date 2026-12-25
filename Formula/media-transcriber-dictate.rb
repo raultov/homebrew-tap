@@ -1,31 +1,25 @@
 class MediaTranscriberDictate < Formula
   desc "Local dictation for terminal coding agents: speech to text on this machine with media-transcriber-core, never sent anywhere"
   homepage "https://github.com/raultov/media-transcriber-dictate#readme"
-  version "0.1.0"
-
-  bottle do
-    root_url "https://github.com/raultov/homebrew-tap/releases/download/media-transcriber-dictate-0.1.0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:  "9b92d82ba2838fb564a683d265eff813b2acc460a0c37ee9f4d3c0f6602c96b6"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "b25f52b556555e197dbe568ee9df1fa37cd8e8f3733e10e9ade7b26a372991c3"
-  end
+  version "0.2.0"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/raultov/media-transcriber-dictate/releases/download/v0.1.0/media-transcriber-dictate-aarch64-apple-darwin.tar.xz"
-      sha256 "606827baaec61f0c696e66b5405b4cca4fffeb58ead7c81e24322a9bc4650590"
+      url "https://github.com/raultov/media-transcriber-dictate/releases/download/v0.2.0/media-transcriber-dictate-aarch64-apple-darwin.tar.xz"
+      sha256 "2ebd43248892a1fec7ae3c9d4eba79db4076e110210cb146620bd210a4c7b92a"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/raultov/media-transcriber-dictate/releases/download/v0.1.0/media-transcriber-dictate-x86_64-apple-darwin.tar.xz"
-      sha256 "afe54f1bcf44b850b7207f2c553d6bf1115f45a87a270cb326789178603628ba"
+      url "https://github.com/raultov/media-transcriber-dictate/releases/download/v0.2.0/media-transcriber-dictate-x86_64-apple-darwin.tar.xz"
+      sha256 "939ff665d20606e5cfdc0b688bf950208fb45e3e4019b45b8dc4ca2f9057ee55"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/raultov/media-transcriber-dictate/releases/download/v0.1.0/media-transcriber-dictate-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "f93196836f0c2792505938d6f41f0b6fedd3c33885be2bc8f3b913099b47a1d8"
+      url "https://github.com/raultov/media-transcriber-dictate/releases/download/v0.2.0/media-transcriber-dictate-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "415a98155160e4c57e8edee1af352e870dccff4d5f2c68030da5d029a1103a47"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/raultov/media-transcriber-dictate/releases/download/v0.1.0/media-transcriber-dictate-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "1119e52c373db8d8da7f8dcff14fb2277886f3d3ff65a2fa7c93519f8da54e01"
+      url "https://github.com/raultov/media-transcriber-dictate/releases/download/v0.2.0/media-transcriber-dictate-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "8049c95e44a0553d7a83928b3a03a0e8f3c8a139e9847c6e7652f378fa14f8e7"
     end
   end
   license "MIT"
