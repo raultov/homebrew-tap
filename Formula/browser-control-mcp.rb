@@ -2,6 +2,12 @@ class BrowserControlMcp < Formula
   desc "MCP server to control and debug Chrome and Firefox, with JavaScript breakpoints"
   homepage "https://browsercontrol.dev"
   version "1.21.1"
+
+  bottle do
+    root_url "https://github.com/raultov/homebrew-tap/releases/download/browser-control-mcp-1.21.1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:  "dfbbdb81421ebb768dd106372c3168ed840aed2a56a0d55f2a96c67174f76217"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "c6ad545febb66e7e0a9837c4276ba236d23f395bfd24f0c6fb5820ca47745321"
+  end
   if OS.mac?
     if Hardware::CPU.arm?
       url "https://github.com/raultov/browser-control-mcp/releases/download/v1.21.1/browser-control-mcp-aarch64-apple-darwin.tar.xz"
