@@ -2,6 +2,12 @@ class MediaTranscriberDictate < Formula
   desc "Local dictation for terminal coding agents: speech to text on this machine with media-transcriber-core, never sent anywhere"
   homepage "https://github.com/raultov/media-transcriber-dictate#readme"
   version "0.6.4"
+
+  bottle do
+    root_url "https://github.com/raultov/homebrew-tap/releases/download/media-transcriber-dictate-0.6.4"
+    sha256 cellar: :any_skip_relocation, arm64_linux:  "af8e7cdadb0934c61e6120a8f2702fe7f0e55c7aed8f574137f600997fb6fa5f"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "c4b73a3ea043becb13f24114e4c0b97c471fd090b23f09940487c7e5c821c92d"
+  end
   if OS.mac?
     if Hardware::CPU.arm?
       url "https://github.com/raultov/media-transcriber-dictate/releases/download/v0.6.4/media-transcriber-dictate-aarch64-apple-darwin.tar.xz"
