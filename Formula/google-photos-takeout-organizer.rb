@@ -2,6 +2,12 @@ class GooglePhotosTakeoutOrganizer < Formula
   desc "A high-performance tool to organize Google Photos Takeout archives into a chronological folder structure."
   homepage "https://github.com/raultov/google-photos-takeout-organizer"
   version "0.7.0"
+
+  bottle do
+    root_url "https://github.com/raultov/homebrew-tap/releases/download/google-photos-takeout-organizer-0.7.0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:  "aa8a94f66e39d9a703e1aebe200d8416f98e3136b405c397144a6be1e6c73411"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "1aa8f517f2eb919c44a90734c89f2b4cef23c2008f0400416a079a8681a8bdcf"
+  end
   if OS.mac?
     if Hardware::CPU.arm?
       url "https://github.com/raultov/google-photos-takeout-organizer/releases/download/v0.7.0/google-photos-takeout-organizer-aarch64-apple-darwin.tar.xz"
