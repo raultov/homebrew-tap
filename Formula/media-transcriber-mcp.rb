@@ -1,31 +1,25 @@
 class MediaTranscriberMcp < Formula
   desc "MCP server for transcribing local video and audio files using Whisper"
   homepage "https://github.com/raultov/media-transcriber-mcp"
-  version "0.13.5"
-
-  bottle do
-    root_url "https://github.com/raultov/homebrew-tap/releases/download/media-transcriber-mcp-0.13.5"
-    sha256 cellar: :any_skip_relocation, arm64_linux:  "c015c92339bc20f3566276dc699e1a719d843dacea63ebeaad3a0a76f42edc40"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "f02168f8df09afc1310e52cea7e878bdc1771ffabaaa6e653519bba1f69efae2"
-  end
+  version "0.14.0"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/raultov/media-transcriber-mcp/releases/download/v0.13.5/media-transcriber-mcp-aarch64-apple-darwin.tar.xz"
-      sha256 "2270b586fc99daeb37bec213ac89737b79454e5602ea31d671cbd092a5c2f08f"
+      url "https://github.com/raultov/media-transcriber-mcp/releases/download/v0.14.0/media-transcriber-mcp-aarch64-apple-darwin.tar.xz"
+      sha256 "0d95939774715a034b9b208511b9482fba201942f554318c46ea31de3401fce5"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/raultov/media-transcriber-mcp/releases/download/v0.13.5/media-transcriber-mcp-x86_64-apple-darwin.tar.xz"
-      sha256 "2e2f7e21b85ac1cfef00cf76539c2392f15637d6e174be926121b8deea249310"
+      url "https://github.com/raultov/media-transcriber-mcp/releases/download/v0.14.0/media-transcriber-mcp-x86_64-apple-darwin.tar.xz"
+      sha256 "c8dd14a89560127bbc8fb153381b6a4f33a226efdaec0af06008e3e59ae05bf1"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/raultov/media-transcriber-mcp/releases/download/v0.13.5/media-transcriber-mcp-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "1772beaf68c68ec5134e60030fdcfc218fa873acf3754cda3268e9287264afb5"
+      url "https://github.com/raultov/media-transcriber-mcp/releases/download/v0.14.0/media-transcriber-mcp-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "3ee16e8b9d7b44d5df383ceebcaab76ca591ffc092370d427a0f707977a6465f"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/raultov/media-transcriber-mcp/releases/download/v0.13.5/media-transcriber-mcp-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "f03b870f62f8e697f4c06f7779e1b33ceb18ad863de64672f3fb71468f40d15a"
+      url "https://github.com/raultov/media-transcriber-mcp/releases/download/v0.14.0/media-transcriber-mcp-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "fc4bbc5de197df6fa32ffd11d452b35bb11e92e964e438ee2d3c366ea28755a9"
     end
   end
   license "MIT"
